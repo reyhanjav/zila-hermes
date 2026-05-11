@@ -1,0 +1,44 @@
+---
+name: reminder
+version: 1.0.0
+description: Manages reminders using the apple-reminders tool.
+author: Your Name
+license: MIT
+scripts:
+  # Basic CLI commands
+  list: /usr/local/bin/remindctl list --json
+  add: |
+    function add_reminder() {
+      local task="$1"
+      shift # Remove task from arguments
+      local due_date=""
+      local notes=""
+
+      # Parse remaining arguments for --due and --notes
+      while [[ "$#" -gt 0 ]]; do
+        case "$1" in
+          --due) due_date="$2"; shift ;;
+          --notes) notes="$2"; shift ;;
+          *) ;; # Ignore other arguments for now
+        esac
+        shift
+      done
+
+      local cmd="/usr/local/bin/remindctl add \"$task\""
+      if [ -n "$due_date" ]; then
+        cmd+=" --due \"$due_date\""
+      fi
+      if [ -n "$notes" ]; then
+        cmd+=" --notes \"$notes\""
+      fi
+      echo "$cmd" # Output the command to be executed by the agent
+    }
+    add_reminder "$@"
+  complete: /usr/local/bin/remindctl complete
+  delete: /usr/local/bin/remindctl delete
+  # Example of how the agent might call this:
+  # reminder add "Call mom" --due "next Tuesday at 10 AM" --notes "Don't forget to ask about her garden"
+  # reminder list
+  # reminder complete "Call mom"
+  # reminder delete "Old appointment"
+...

@@ -1,0 +1,67 @@
+{
+  "browser-data-extraction": {
+    "archived_at": null,
+    "created_at": "2026-05-11T01:43:53.394369+00:00",
+    "created_by": "agent",
+    "last_patched_at": "2026-05-11T01:44:06.689807+00:00",
+    "last_used_at": null,
+    "last_viewed_at": null,
+    "patch_count": 1,
+    "pinned": false,
+    "state": "active",
+    "use_count": 0,
+    "view_count": 0
+  },
+  "group-chat-etiquette": {
+    "archived_at": null,
+    "created_at": "2026-05-10T04:02:01.614982+00:00",
+    "created_by": "agent",
+    "last_patched_at": "2026-05-10T14:58:26.321554+00:00",
+    "last_used_at": "2026-05-10T14:56:35.088591+00:00",
+    "last_viewed_at": "2026-05-10T14:56:35.087038+00:00",
+    "patch_count": 5,
+    "pinned": false,
+    "state": "active",
+    "use_count": 4,
+    "view_count": 4
+  },
+  "messaging-group-etiquette": {
+    "archived_at": null,
+    "created_at": "2026-05-10T03:39:36.852871+00:00",
+    "created_by": "agent",
+    "last_patched_at": "2026-05-10T03:39:49.857060+00:00",
+    "last_used_at": null,
+    "last_viewed_at": null,
+    "patch_count": 1,
+    "pinned": false,
+    "state": "active",
+    "use_count": 0,
+    "view_count": 0
+  },
+  "mini-app-portal": {
+    "archived_at": null,
+    "created_at": "2026-05-10T04:02:21.417590+00:00",
+    "created_by": "agent",
+    "last_patched_at": "2026-05-11T15:36:05.265929+00:00",
+    "last_used_at": "2026-05-11T15:36:09.555526+00:00",
+    "last_viewed_at": "2026-05-11T15:36:09.553719+00:00",
+    "patch_count": 16,
+    "pinned": false,
+    "state": "active",
+    "use_count": 10,
+    "view_count": 10
+  },
+  "travel-planning": {
+    "archived_at": null,
+    "created_at": "2026-05-11T02:53:38.369230+00:00",
+    "created_by": "agent",
+    "last_patched_at": "2026-05-11T03:28:05.864664+00:00",
+    "last_used_at": "2026-05-11T03:28:16.886340+00:00",
+    "last_viewed_at": "2026-05-11T03:28:16.884617+00:00",
+    "patch_count": 7,
+    "pinned": false,
+    "state": "active",
+    "use_count": 4,
+    "view_count": 4
+  }
+}

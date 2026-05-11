@@ -1,0 +1,15 @@
+.env
+auth.json
+auth.lock
+state.db
+*.db
+.cache/
+cache/
+backups/
+bin/
+logs/
+audio_cache/
+.firebase/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,51 @@
+{
+  "jobs": [
+    {
+      "id": "c0401286614b",
+      "name": "daily-learning-articles",
+      "prompt": "Run the learning articles fetcher at 9 AM on weekdays (Monday-Friday).\n\n1. Execute the script: python /Users/reyhanjav/hermes-portal/fetch_learning_articles.py\n2. This will:\n   - Fetch top articles about Claude Code, AI agents, LLMs\n   - Update articles.json\n   - Send notification to user\n3. Then deploy the updated site: cd /Users/reyhanjav/hermes-portal && firebase deploy\n4. Send me a summary of what articles were found and delivered",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1-5",
+        "display": "0 9 * * 1-5"
+      },
+      "schedule_display": "0 9 * * 1-5",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-05-10T09:52:30.564858+07:00",
+      "next_run_at": "2026-05-12T09:00:00+07:00",
+      "last_run_at": "2026-05-11T09:00:59.260913+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "whatsapp",
+        "chat_id": "200454763982956@lid",
+        "chat_name": "Reyhan Javier",
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "send_message",
+        "web"
+      ],
+      "workdir": null
+    }
+  ],
+  "updated_at": "2026-05-11T09:00:59.262625+07:00"
+}

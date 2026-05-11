@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "installed": {
+    "emoji-generate": {
+      "source": "lobehub",
+      "identifier": "lobehub/emoji-generate",
+      "trust_level": "community",
+      "scan_verdict": "caution",
+      "content_hash": "sha256:5f8a8d3f54258f7b",
+      "install_path": "emoji-generate",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {},
+      "installed_at": "2026-05-11T01:47:28.989656+00:00",
+      "updated_at": "2026-05-11T01:47:28.989670+00:00"
+    }
+  }
+}

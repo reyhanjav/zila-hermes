@@ -1,0 +1,46 @@
+{
+  "updated_at": "2026-05-11T19:57:50.424008",
+  "platforms": {
+    "telegram": [],
+    "discord": [],
+    "whatsapp": [
+      {
+        "id": "200454763982956@lid",
+        "name": "Reyhan Javier",
+        "type": "dm",
+        "thread_id": null
+      },
+      {
+        "id": "120363427106548051@g.us",
+        "name": "120363427106548051",
+        "type": "group",
+        "thread_id": null
+      },
+      {
+        "id": "6287880760903-1577377611@g.us",
+        "name": "6287880760903-1577377611",
+        "type": "group",
+        "thread_id": null
+      }
+    ],
+    "slack": [],
+    "signal": [],
+    "mattermost": [],
+    "matrix": [],
+    "homeassistant": [],
+    "email": [],
+    "sms": [],
+    "dingtalk": [],
+    "msgraph_webhook": [],
+    "feishu": [],
+    "wecom": [],
+    "wecom_callback": [],
+    "weixin": [],
+    "bluebubbles": [],
+    "qqbot": [],
+    "yuanbao": [],
+    "google_chat": [],
+    "irc": [],
+    "teams": []
+  }
+}
