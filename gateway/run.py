@@ -63,6 +63,37 @@ _AGENT_CACHE_IDLE_TTL_SECS = 3600.0  # evict agents idle for >1h
 _PLATFORM_CONNECT_TIMEOUT_SECS_DEFAULT = 30.0
 _ADAPTER_DISCONNECT_TIMEOUT_SECS_DEFAULT = 5.0
 _TELEGRAM_COMMAND_MENTION_RE = re.compile(r"(?<![\w:/])/([A-Za-z0-9][A-Za-z0-9_-]*)")
+_FAST_PATH_CODE_RE = re.compile(
+    r"\b(AGENTS\.md|audit|build|code|commit|debug|deploy|diff|edit|error|firebase|fix|git|grep|install|log|npm|patch|push|repo|run|script|shell|stacktrace|terminal|test|traceback)\b",
+    re.IGNORECASE,
+)
+_FAST_PATH_WEB_RE = re.compile(r"\b(browse|fetch|internet|latest|look up|research|search|site:|url|web)\b|https?://", re.IGNORECASE)
+_FAST_PATH_OPS_RE = re.compile(r"\b(cron|monitor|remind|schedule|timer|watch)\b", re.IGNORECASE)
+
+
+def _gateway_fast_path_route(message: str, platform_key: str) -> Optional[dict]:
+    """Return a cheap route for simple WhatsApp chatter.
+
+    The classifier is intentionally conservative: anything that smells like
+    code, web lookup, scheduling, or slash command stays on the normal agent.
+    """
+    if platform_key != "whatsapp":
+        return None
+    text = (message or "").strip()
+    if not text or text.startswith("/"):
+        return None
+    if _FAST_PATH_CODE_RE.search(text) or _FAST_PATH_WEB_RE.search(text) or _FAST_PATH_OPS_RE.search(text):
+        return None
+    if len(text) > 700 or "```" in text:
+        return None
+    if text.count("?") > 2 or "\n" in text and len(text) > 240:
+        return None
+    return {
+        "kind": "general_chat",
+        "enabled_toolsets": [],
+        "max_iterations": 2,
+        "reasoning_config": {"enabled": True, "effort": "minimal"},
+    }
 
 
 def _telegramize_command_mentions(text: str, platform: Any) -> str:
@@ -9672,6 +9703,12 @@ class GatewayRunner:
             pr = self._provider_routing
             max_iterations = int(os.getenv("HERMES_MAX_ITERATIONS", "90"))
             reasoning_config = self._resolve_session_reasoning_config(source=source)
+            fast_path_route = _gateway_fast_path_route(prompt, platform_key)
+            if fast_path_route:
+                enabled_toolsets = fast_path_route["enabled_toolsets"]
+                max_iterations = fast_path_route["max_iterations"]
+                reasoning_config = fast_path_route["reasoning_config"]
+                logger.info("gateway fast path: platform=%s kind=%s background=true", platform_key, fast_path_route["kind"])
             self._reasoning_config = reasoning_config
             self._service_tier = self._load_service_tier()
             turn_route = self._resolve_turn_agent_config(prompt, model, runtime_kwargs)
@@ -13663,6 +13700,10 @@ class GatewayRunner:
         enabled_toolsets = sorted(_get_platform_tools(user_config, platform_key))
         agent_cfg_local = user_config.get("agent") or {}
         disabled_toolsets = agent_cfg_local.get("disabled_toolsets") or None
+        fast_path_route = _gateway_fast_path_route(message, platform_key)
+        if fast_path_route:
+            enabled_toolsets = fast_path_route["enabled_toolsets"]
+            logger.info("gateway fast path: platform=%s kind=%s", platform_key, fast_path_route["kind"])
 
         display_config = user_config.get("display", {})
         if not isinstance(display_config, dict):
@@ -14177,6 +14218,8 @@ class GatewayRunner:
 
             # Read from env var or use default (same as CLI)
             max_iterations = int(os.getenv("HERMES_MAX_ITERATIONS", "90"))
+            if fast_path_route:
+                max_iterations = fast_path_route["max_iterations"]
             
             # Map platform enum to the platform hint key the agent understands.
             # Platform.LOCAL ("local") maps to "cli"; others pass through as-is.
@@ -14219,6 +14262,8 @@ class GatewayRunner:
                 source=source,
                 session_key=session_key,
             )
+            if fast_path_route:
+                reasoning_config = fast_path_route["reasoning_config"]
             self._reasoning_config = reasoning_config
             self._service_tier = self._load_service_tier()
             # Set up stream consumer for token streaming or interim commentary.
